@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدرس الأول - الإنجليزي للصف السادس - 1447هـ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Poppins:wght@300;400;600;700&display=swap');
+        
+        * {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .english-text {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* العلامة المائية المتحركة */
+        .watermark {
+            position: fixed;
+            font-size: 14px;
+            color: rgba(236, 72, 153, 0.3);
+            pointer-events: none;
+            z-index: 1000;
+            font-weight: bold;
+            animation: moveWatermark 15s linear infinite;
+            white-space: nowrap;
+        }
+        
+        @keyframes moveWatermark {
+            0% { 
+                top: 10%; 
+                left: 5%; 
+                transform: rotate(0deg);
+            }
+            25% { 
+                top: 10%; 
+                right: 5%; 
+                left: auto;
+                transform: rotate(90deg);
+            }
+            50% { 
+                bottom: 10%; 
+                right: 5%; 
+                top: auto;
+                transform: rotate(180deg);
+            }
+            75% { 
+                bottom: 10%; 
+                left: 5%; 
+                right: auto;
+                transform: rotate(270deg);
+            }
+            100% { 
+                top: 10%; 
+                left: 5%; 
+                bottom: auto;
+                transform: rotate(360deg);
+            }
+        }
+        
+        /* خلفية متدرجة وردية */
+        .gradient-bg {
+            background: linear-gradient(135deg, 
+                #fdf2f8 0%, 
+                #fce7f3 20%, 
+                #fbcfe8 40%, 
+                #f9a8d4 60%, 
+                #f472b6 80%, 
+                #ec4899 100%);
+            min-height: 100vh;
+        }
+        
+        /* مؤثرات بصرية عائمة */
+        .floating-elements {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            color: rgba(236, 72, 153, 0.4);
+            font-size: 24px;
+            animation: floatHeart 8s ease-in-out infinite;
+        }
+        
+        @keyframes floatHeart {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg) scale(1); 
+                opacity: 0.4; 
+            }
+            50% { 
+                transform: translateY(-30px) rotate(180deg) scale(1.2); 
+                opacity: 0.8; 
+            }
+        }
+        
+        .floating-sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: linear-gradient(45deg, #ec4899, #f472b6, #f9a8d4);
+            border-radius: 50%;
+            animation: sparkle 3s ease-in-out infinite;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { 
+                opacity: 0; 
+                transform: scale(0) rotate(0deg); 
+            }
+            50% { 
+                opacity: 1; 
+                transform: scale(1.5) rotate(180deg); 
+            }
+        }
+        
+        /* تصميم البطاقات */
+        .activity-card {
+            background: linear-gradient(135deg, #ffffff, #fdf2f8, #fce7f3);
+            border: 3px solid #f9a8d4;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(236, 72, 153, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .activity-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(236, 72, 153, 0.3);
+            border-color: #ec4899;
+        }
+        
+        .activity-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ec4899, #f472b6, #f9a8d4, #fbcfe8);
+        }
+        
+        /* أزرار وردية */
+        .btn-pink {
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            padding: 12px 24px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+        }
+        
+        .btn-pink:hover {
+            background: linear-gradient(135deg, #db2777, #ec4899);
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(236, 72, 153, 0.4);
+        }
+        
+        /* حقول الإدخال */
+        .input-pink {
+            border: 2px solid #f9a8d4;
+            border-radius: 12px;
+            padding: 10px 15px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .input-pink:focus {
+            border-color: #ec4899;
+            box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.1);
+            outline: none;
+        }
+        
+        /* عناصر قابلة للسحب */
+        .draggable-item {
+            background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+            border: 2px solid #f9a8d4;
+            border-radius: 12px;
+            padding: 10px 15px;
+            cursor: move;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+        
+        .draggable-item:hover {
+            background: linear-gradient(135deg, #fbcfe8, #f9a8d4);
+            border-color: #ec4899;
+            transform: scale(1.05);
+        }
+        
+        .drop-zone {
+            border: 2px dashed #f9a8d4;
+            border-radius: 12px;
+            padding: 15px;
+            min-height: 60px;
+            background: rgba(252, 231, 243, 0.3);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .drop-zone.drag-over {
+            border-color: #ec4899;
+            background: rgba(236, 72, 153, 0.1);
+            transform: scale(1.02);
+        }
+        
+        /* أنيميشن النجاح */
+        .success-animation {
+            animation: successPulse 0.6s ease-in-out;
+        }
+        
+        @keyframes successPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); background-color: #dcfce7; }
+            100% { transform: scale(1); }
+        }
+        
+        /* أنيميشن الخطأ */
+        .error-animation {
+            animation: errorShake 0.6s ease-in-out;
+        }
+        
+        @keyframes errorShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); background-color: #fef2f2; }
+            75% { transform: translateX(5px); background-color: #fef2f2; }
+        }
+        
+        /* شريط التقدم */
+        .progress-bar {
+            background: linear-gradient(90deg, #ec4899, #f472b6, #f9a8d4);
+            height: 8px;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+        
+        /* نتائج ملونة */
+        .score-excellent { color: #059669; font-weight: bold; }
+        .score-good { color: #0284c7; font-weight: bold; }
+        .score-fair { color: #d97706; font-weight: bold; }
+        .score-needs-work { color: #dc2626; font-weight: bold; }
+        
+        /* تأثيرات خاصة */
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(236, 72, 153, 0.5); }
+            to { box-shadow: 0 0 30px rgba(236, 72, 153, 0.8); }
+        }
+        
+        /* تحسينات إضافية */
+        .activity-number {
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        
+        .completion-badge {
+            background: linear-gradient(135deg, #10b981, #34d399);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+        }
+        
+        /* تأثيرات الصوت البصرية */
+        .sound-wave {
+            display: inline-block;
+            width: 4px;
+            height: 20px;
+            background: #ec4899;
+            margin: 0 1px;
+            border-radius: 2px;
+            animation: soundWave 1s ease-in-out infinite;
+        }
+        
+        .sound-wave:nth-child(2) { animation-delay: 0.1s; }
+        .sound-wave:nth-child(3) { animation-delay: 0.2s; }
+        .sound-wave:nth-child(4) { animation-delay: 0.3s; }
+        
+        @keyframes soundWave {
+            0%, 100% { height: 20px; }
+            50% { height: 5px; }
+        }
+    </style>
+</head>
+<body class="gradient-bg">
+    <!-- العلامة المائية المتحركة -->
+    <div class="watermark">© عائشة الحجيلي - 1447هـ</div>
+    
+    <!-- المؤثرات البصرية العائمة -->
+    <div class="floating-elements">
+        <!-- قلوب عائمة -->
+        <div class="floating-heart" style="left: 10%; top: 20%; animation-delay: 0s;">💖</div>
+        <div class="floating-heart" style="left: 80%; top: 15%; animation-delay: 2s;">🌸</div>
+        <div class="floating-heart" style="left: 15%; top: 70%; animation-delay: 4s;">💕</div>
+        <div class="floating-heart" style="left: 75%; top: 80%; animation-delay: 6s;">🦋</div>
+        <div class="floating-heart" style="left: 50%; top: 10%; animation-delay: 1s;">✨</div>
+        <div class="floating-heart" style="left: 30%; top: 50%; animation-delay: 3s;">🌺</div>
+        <div class="floating-heart" style="left: 70%; top: 45%; animation-delay: 5s;">💐</div>
+        <div class="floating-heart" style="left: 20%; top: 85%; animation-delay: 7s;">🎀</div>
+        
+        <!-- شرارات عائمة -->
+        <div class="floating-sparkle" style="left: 25%; top: 30%; animation-delay: 0s;"></div>
+        <div class="floating-sparkle" style="left: 60%; top: 25%; animation-delay: 1s;"></div>
+        <div class="floating-sparkle" style="left: 35%; top: 60%; animation-delay: 2s;"></div>
+        <div class="floating-sparkle" style="left: 85%; top: 55%; animation-delay: 3s;"></div>
+        <div class="floating-sparkle" style="left: 45%; top: 75%; animation-delay: 4s;"></div>
+        <div class="floating-sparkle" style="left: 65%; top: 70%; animation-delay: 5s;"></div>
+    </div>
+    
+    <!-- الهيدر -->
+    <header class="bg-white/90 backdrop-blur-md shadow-lg border-b-4 border-pink-300 relative z-10">
+        <div class="container mx-auto px-6 py-6">
+            <div class="text-center">
+                <div class="flex justify-center items-center gap-4 mb-4">
+                    <div class="text-5xl">🌸</div>
+                    <h1 class="text-4xl font-bold bg-gradient-to-r from-pink-600 to-pink-400 bg-clip-text text-transparent">
+                        الدرس الأول: التحيات والتعارف
+                    </h1>
+                    <div class="text-5xl">💖</div>
+                </div>
+                <p class="text-xl text-gray-700 mb-2">Greetings and Introductions</p>
+                <p class="text-lg text-pink-600">الصف السادس - الفصل الدراسي الأول - 1447هـ</p>
+                <p class="text-sm text-pink-500 mt-2 font-semibold">إعداد: عائشة الحجيلي ✨</p>
+                
+                <!-- شريط التقدم -->
+                <div class="mt-6 bg-white/50 rounded-full p-2">
+                    <div class="bg-gray-200 rounded-full h-4 relative overflow-hidden">
+                        <div id="progressBar" class="progress-bar h-full rounded-full" style="width: 0%"></div>
+                        <div class="absolute inset-0 flex items-center justify-center text-xs font-bold text-gray-700">
+                            <span id="progressText">0 / 10 أنشطة مكتملة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- المحتوى الرئيسي -->
+    <main class="container mx-auto px-6 py-8 relative z-10">
+        <!-- النشاط الأول: الاستماع والتكرار -->
+        <div class="activity-card p-8 mb-8" id="activity1">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="activity-number">1</div>
+                <h2 class="text-2xl font-bold text-pink-700">🎧 الاستماع والتكرار</h2>
+                <div class="completion-badge hidden" id="badge1">مكتمل ✓</div>
+            </div>
+            
+            <p class="text-lg text-gray-700 mb-6">استمعي للتحيات التالية وكرريها بصوت عالٍ:</p>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="space-y-4">
+                    <div class="bg-pink-50 p-4 rounded-xl border-2 border-pink-200">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="english-text text-xl font-bold text-pink-700">Hello!</span>
+                            <button onclick="playSound('hello')" class="btn-pink text-sm px-3 py-1">
+                                🔊 استمع
+                            </button>
+                        </div>
+                        <p class="text-gray-600">مرحباً!</p>
+                    </div>
+                    
+                    <div class="bg-pink-50 p-4 rounded-xl border-2 border-pink-200">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="english-text text-xl font-bold text-pink-700">Good morning!</span>
+                            <button onclick="playSound('morning')" class="btn-pink text-sm px-3 py-1">
+                                🔊 استمع
+                            </button>
+                        </div>
+                        <p class="text-gray-600">صباح الخير!</p>
+                    </div>
+                    
+                    <div class="bg-pink-50 p-4 rounded-xl border-2 border-pink-200">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="english-text text-xl font-bold text-pink-700">How are you?</span>
+                            <button onclick="playSound('howareyou')" class="btn-pink text-sm px-3 py-1">
+                                🔊 استمع
+                            </button>
+                        </div>
+                        <p class="text-gray-600">كيف حالك؟</p>
+                    </div>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="bg-pink-50 p-4 rounded-xl border-2 border-pink-200">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="english-text text-xl font-bold text-pink-700">Nice to meet you!</span>
+                            <button onclick="playSound('nicetomeet')" class="btn-pink text-sm px-3 py-1">
+                                🔊 استمع
+                            </button>
+                        </div>
+                        <p class="text-gray-600">سعيد بلقائك!</p>
+                    </div>
+                    
+                    <div class="bg-pink-50 p-4 rounded-xl border-2 border-pink-200">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="english-text text-xl font-bold text-pink-700">What's your name?</span>
+                            <button onclick="playSound('whatsyourname')" class="btn-pink text-sm px-3 py-1">
+                                🔊 استمع
+                            </button>
+                        </div>
+                        <p class="text-gray-600">ما اسمك؟</p>
+                    </div>
+                    
+                    <div class="bg-pink-50 p-4 rounded-xl border-2 border-pink-200">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="english-text text-xl font-bold text-pink-700">Goodbye!</span>
+                            <button onclick="playSound('goodbye')" class="btn-pink text-sm px-3 py-1">
+                                🔊 استمع
+                            </button>
+                        </div>
+                        <p class="text-gray-600">وداعاً!</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-6 text-center">
+                <button onclick="completeActivity(1)" class="btn-pink text-lg px-8 py-3">
+                    ✅ اكتمل الاستماع
+                </button>
+            </div>
+        </div>
+        
+        <!-- النشاط الثاني: مطابقة التحيات -->
+        <div class="activity-card p-8 mb-8" id="activity2">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="activity-number">2</div>
+                <h2 class="text-2xl font-bold text-pink-700">🔗 مطابقة التحيات مع الردود</h2>
+                <div class="completion-badge hidden" id="badge2">مكتمل ✓</div>
+            </div>
+            
+            <p class="text-lg text-gray-700 mb-6">اسحبي كل تحية إلى الرد المناسب لها:</p>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-lg font-bold text-pink-600 mb-4">التحيات:</h3>
+                    <div class="space-y-3" id="greetings-container">
+                        <div class="draggable-item english-text" draggable="true" data-greeting="hello">
+                            Hello!
+                        </div>
+                        <div class="draggable-item english-text" draggable="true" data-greeting="morning">
+                            Good morning!
+                        </div>
+                        <div class="draggable-item english-text" draggable="true" data-greeting="howareyou">
+                            How are you?
+                        </div>
+                        <div class="draggable-item english-text" draggable="true" data-greeting="nicetomeet">
+                            Nice to meet you!
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold text-pink-600 mb-4">الردود المناسبة:</h3>
+                    <div class="space-y-3">
+                        <div class="drop-zone" data-answer="hello">
+                            <span class="english-text text-gray-600">Hi there! / Hello!</span>
+                        </div>
+                        <div class="drop-zone" data-answer="morning">
+                            <span class="english-text text-gray-600">Good morning to you too!</span>
+                        </div>
+                        <div class="drop-zone" data-answer="howareyou">
+                            <span class="english-text text-gray-600">I'm fine, thank you!</span>
+                        </div>
+                        <div class="drop-zone" data-answer="nicetomeet">
+                            <span class="english-text text-gray-600">Nice to meet you too!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-6 text-center">
+                <button onclick="checkMatching()" class="btn-pink text-lg px-8 py-3">
+                    🔍 تحقق من الإجابات
+                </button>
+            </div>
+        </div>
+        
+        <!-- النشاط الثالث: ملء الفراغات -->
+        <div class="activity-card p-8 mb-8" id="activity3">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="activity-number">3</div>
+                <h2 class="text-2xl font-bold text-pink-700">✏️ أكملي الحوار</h2>
+                <div class="completion-badge hidden" id="badge3">مكتمل ✓</div>
+            </div>
+            
+            <p class="text-lg text-gray-700 mb-6">أكملي الحوار التالي بالكلمات المناسبة:</p>
+            
+            <div class="bg-white/70 p-6 rounded-xl border-2 border-pink-200 mb-6">
+                <div class="english-text text-lg leading-relaxed space-y-4">
+                    <p><strong>Sarah:</strong> 
+                        <input type="text" class="input-pink w-24 mx-2" id="blank1" placeholder="____"> 
+                        My name is Sarah. What's 
+                        <input type="text" class="input-pink w-24 mx-2" id="blank2" placeholder="____"> 
+                        name?
+                    </p>
+                    
+                    <p><strong>Ahmed:</strong> 
+                        Hi Sarah! My 
+                        <input type="text" class="input-pink w-24 mx-2" id="blank3" placeholder="____"> 
+                        is Ahmed. 
+                        <input type="text" class="input-pink w-24 mx-2" id="blank4" placeholder="____"> 
+                        to meet you!
+                    </p>
+                    
+                    <p><strong>Sarah:</strong> 
+                        Nice to 
+                        <input type="text" class="input-pink w-24 mx-2" id="blank5" placeholder="____"> 
+                        you too! How 
+                        <input type="text" class="input-pink w-24 mx-2" id="blank6" placeholder="____"> 
+                        you?
+                    </p>
+                    
+                    <p><strong>Ahmed:</strong> 
+                        I'm 
+                        <input type="text" class="input-pink w-24 mx-2" id="blank7" placeholder="____">, 
+                        thank you!
+                    </p>
+                </div>
+            </div>
+            
+            <div class="bg-pink-50 p-4 rounded-xl border-2 border-pink-200 mb-6">
+                <h4 class="font-bold text-pink-700 mb-2">💡 الكلمات المساعدة:</h4>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-pink-200 px-3 py-1 rounded-full text-sm english-text">Hello</span>
+                    <span class="bg-pink-200 px-3 py-1 rounded-full text-sm english-text">your</span>
+                    <span class="bg-pink-200 px-3 py-1 rounded-full text-sm english-text">name</span>
+                    <span class="bg-pink-200 px-3 py-1 rounded-full text-sm english-text">Nice</span>
+                    <span class="bg-pink-200 px-3 py-1 rounded-full text-sm english-text">meet</span>
+                    <span class="bg-pink-200 px-3 py-1 rounded-full text-sm english-text">are</span>
+                    <span class="bg-pink-200 px-3 py-1 rounded-full text-sm english-text">fine</span>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <button onclick="checkFillBlanks()" class="btn-pink text-lg px-8 py-3">
+                    🔍 تحقق من الإجابات
+                </button>
+            </div>
+        </div>
+        
+        <!-- النشاط الرابع: اختيار من متعدد -->
+        <div class="activity-card p-8 mb-8" id="activity4">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="activity-number">4</div>
+                <h2 class="text-2xl font-bold text-pink-700">🎯 اختاري الإجابة الصحيحة</h2>
+                <div class="completion-badge hidden" id="badge4">مكتمل ✓</div>
+            </div>
+            
+            <div class="space-y-6">
+                <div class="bg-white/70 p-6 rounded-xl border-2 border-pink-200">
+                    <p class="text-lg font-bold text-gray-700 mb-4">1. ما هو الرد المناسب لـ "How are you?"</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button class="quiz-option p-3 bg-pink-50 border-2 border-pink-200 rounded-lg hover:bg-pink-100 english-text" 
+                                onclick="selectOption(this, 'q1', false)">
+                            Hello!
+                        </button>
+                        <button class="quiz-option p-3 bg-pink-50 border-2 border-pink-200 rounded-lg hover:bg-pink-100 english-text" 
+                                onclick="selectOption(this, 'q1', true)">
+                            I'm fine, thank you!
+                        </button>
+                        <button class="quiz-option p-3 bg-pink-50 border-2 border-pink-200 rounded-lg hover:bg-pink-100 english-text" 
+                                onclick="selectOption(this, 'q1', false)">
+                            Nice to meet you!
+                        </button>
+                        <button class="quiz-option p-3 bg-pink-50 border-2 border-pink-200 rounded-lg hover:bg-pink-100 english-text" 
+                                onclick="selectOption(this, 'q1', false)">
+                            Goodbye!
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-white/70 p-6 rounded-xl border-2 border-pink-200">
+                    <p class="text-lg font-bold text-gray-700 mb-4">2. كيف تسألين عن اسم شخص بالإنجليزية؟</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button class="quiz-option p-3 bg-pink-50 border-2 border-pink-200 rounded-lg hover:bg-pink-100 english-text" 
+                                onclick="selectOption(this, 'q2', false)">
+                            How are you?
+                        </button>
+                        <button class="quiz-option p-3 bg-pink-50 border-2 border-pink-200 rounded-lg hover:bg-pink-100 english-text" 
+                                onclick="selectOption(this, 'q2', true)">
+                            What's your name?
+                        </button>
+                        <button class="quiz-option p-3 bg-pink-50 border-2 border-pink-200 rounded-lg hover:bg-pink-100 english-text" 
+                                onclick="selectOption(this, 'q2', false)">
+                            Good morning!
+                        </button>
+                        <button class="quiz-option p-3 bg-pink-50 border-2 border-pink-200 rounded-lg hover:bg-pink-100 english-text" 
+                                onclick="selectOption(this, 'q2', false)">
+                            Nice to meet you!
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-white/70 p-6 rounded-xl border-2 border-pink-200">
+                    <p class="text-lg font-bold text-gray-700 mb-4">3. ما معنى "Nice to meet you" بالعربية؟</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button class="quiz-option p-3 bg-pink-50 border-2 border-pink-200 rounded-lg hover:bg-pink-100" 
+                                onclick="selectOption(this, 'q3', false)">
+                            كيف حالك؟
+                        </button>
+                        <button class="quiz-option p-3 bg-pink-50 border-2 border-pink-200 rounded-lg hover:bg-pink-100" 
+                                onclick="selectOption(this, 'q3', true)">
+                            سعيد بلقائك
+                        </button>
+                        <button class="quiz-option p-3 bg-pink-50 border-2 border-pink-200 rounded-lg hover:bg-pink-100" 
+                                onclick="selectOption(this, 'q3', false)">
+                            صباح الخير
+                        </button>
+                        <button class="quiz-option p-3 bg-pink-50 border-2 border-pink-200 rounded-lg hover:bg-pink-100" 
+                                onclick="selectOption(this, 'q3', false)">
+                            ما اسمك؟
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-6">
+                <button onclick="checkQuiz()" class="btn-pink text-lg px-8 py-3">
+                    🔍 تحقق من الإجابات
+                </button>
+            </div>
+        </div>
+        
+        <!-- النشاط الخامس: ترتيب الحوار -->
+        <div class="activity-card p-8 mb-8" id="activity5">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="activity-number">5</div>
+                <h2 class="text-2xl font-bold text-pink-700">🔄 رتبي الحوار</h2>
+                <div class="completion-badge hidden" id="badge5">مكتمل ✓</div>
+            </div>
+            
+            <p class="text-lg text-gray-700 mb-6">رتبي الجمل التالية لتكوين حوار منطقي:</p>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-lg font-bold text-pink-600 mb-4">الجمل غير مرتبة:</h3>
+                    <div class="space-y-3" id="sentences-container">
+                        <div class="draggable-item english-text" draggable="true" data-order="4">
+                            Nice to meet you too!
+                        </div>
+                        <div class="draggable-item english-text" draggable="true" data-order="1">
+                            Hello! What's your name?
+                        </div>
+                        <div class="draggable-item english-text" draggable="true" data-order="3">
+                            Nice to meet you, Fatima!
+                        </div>
+                        <div class="draggable-item english-text" draggable="true" data-order="2">
+                            Hi! My name is Fatima.
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold text-pink-600 mb-4">الحوار المرتب:</h3>
+                    <div class="space-y-3">
+                        <div class="drop-zone" data-position="1">
+                            <span class="text-gray-500">1. الجملة الأولى</span>
+                        </div>
+                        <div class="drop-zone" data-position="2">
+                            <span class="text-gray-500">2. الجملة الثانية</span>
+                        </div>
+                        <div class="drop-zone" data-position="3">
+                            <span class="text-gray-500">3. الجملة الثالثة</span>
+                        </div>
+                        <div class="drop-zone" data-position="4">
+                            <span class="text-gray-500">4. الجملة الرابعة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-6">
+                <button onclick="checkOrder()" class="btn-pink text-lg px-8 py-3">
+                    🔍 تحقق من الترتيب
+                </button>
+            </div>
+        </div>
+        
+        <!-- النشاط السادس: كتابة التحية -->
+        <div class="activity-card p-8 mb-8" id="activity6">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="activity-number">6</div>
+                <h2 class="text-2xl font-bold text-pink-700">✍️ اكتبي تحيتك الخاصة</h2>
+                <div class="completion-badge hidden" id="badge6">مكتمل ✓</div>
+            </div>
+            
+            <p class="text-lg text-gray-700 mb-6">اكتبي حواراً قصيراً للتعارف باستخدام ما تعلمتيه:</p>
+            
+            <div class="bg-white/70 p-6 rounded-xl border-2 border-pink-200 mb-6">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-pink-700 font-bold mb-2">اكتبي تحية للبداية:</label>
+                        <input type="text" class="input-pink w-full english-text" id="greeting-input" 
+                               placeholder="مثال: Hello! / Good morning!">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-pink-700 font-bold mb-2">اكتبي سؤالاً عن الاسم:</label>
+                        <input type="text" class="input-pink w-full english-text" id="name-question" 
+                               placeholder="مثال: What's your name?">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-pink-700 font-bold mb-2">اكتبي ردك مع اسمك:</label>
+                        <input type="text" class="input-pink w-full english-text" id="name-response" 
+                               placeholder="مثال: My name is...">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-pink-700 font-bold mb-2">اكتبي تعبيراً عن السعادة بالتعارف:</label>
+                        <input type="text" class="input-pink w-full english-text" id="nice-meet" 
+                               placeholder="مثال: Nice to meet you!">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <button onclick="checkWriting()" class="btn-pink text-lg px-8 py-3">
+                    ✅ أكملت الكتابة
+                </button>
+            </div>
+        </div>
+        
+        <!-- النشاط السابع: الذاكرة -->
+        <div class="activity-card p-8 mb-8" id="activity7">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="activity-number">7</div>
+                <h2 class="text-2xl font-bold text-pink-700">🧠 لعبة الذاكرة</h2>
+                <div class="completion-badge hidden" id="badge7">مكتمل ✓</div>
+            </div>
+            
+            <p class="text-lg text-gray-700 mb-6">اقلبي البطاقات لتجدي الأزواج المتطابقة:</p>
+            
+            <div class="grid grid-cols-4 gap-4 max-w-2xl mx-auto" id="memory-game">
+                <!-- سيتم إنشاء البطاقات بواسطة JavaScript -->
+            </div>
+            
+            <div class="text-center mt-6">
+                <div class="bg-pink-50 p-4 rounded-xl border-2 border-pink-200 inline-block">
+                    <p class="text-pink-700 font-bold">المحاولات: <span id="attempts">0</span></p>
+                    <p class="text-pink-700 font-bold">الأزواج المكتشفة: <span id="pairs-found">0</span> / 6</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- النشاط الثامن: التمثيل -->
+        <div class="activity-card p-8 mb-8" id="activity8">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="activity-number">8</div>
+                <h2 class="text-2xl font-bold text-pink-700">🎭 نشاط التمثيل</h2>
+                <div class="completion-badge hidden" id="badge8">مكتمل ✓</div>
+            </div>
+            
+            <p class="text-lg text-gray-700 mb-6">اختاري موقفاً ومثليه مع زميلتك:</p>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-pink-50 p-6 rounded-xl border-2 border-pink-200">
+                    <h3 class="text-lg font-bold text-pink-700 mb-4">🌅 الموقف الأول: في الصباح</h3>
+                    <div class="english-text space-y-2 text-gray-700">
+                        <p><strong>الطالبة أ:</strong> Good morning!</p>
+                        <p><strong>الطالبة ب:</strong> Good morning! How are you?</p>
+                        <p><strong>الطالبة أ:</strong> I'm fine, thank you! What's your name?</p>
+                        <p><strong>الطالبة ب:</strong> My name is... Nice to meet you!</p>
+                    </div>
+                    <button onclick="selectScenario(1)" class="btn-pink mt-4 w-full">
+                        اختر هذا الموقف
+                    </button>
+                </div>
+                
+                <div class="bg-pink-50 p-6 rounded-xl border-2 border-pink-200">
+                    <h3 class="text-lg font-bold text-pink-700 mb-4">🏫 الموقف الثاني: في المدرسة</h3>
+                    <div class="english-text space-y-2 text-gray-700">
+                        <p><strong>الطالبة أ:</strong> Hello! Are you new here?</p>
+                        <p><strong>الطالبة ب:</strong> Yes, I am. My name is...</p>
+                        <p><strong>الطالبة أ:</strong> Nice to meet you! I'm...</p>
+                        <p><strong>الطالبة ب:</strong> Nice to meet you too!</p>
+                    </div>
+                    <button onclick="selectScenario(2)" class="btn-pink mt-4 w-full">
+                        اختر هذا الموقف
+                    </button>
+                </div>
+            </div>
+            
+            <div id="scenario-selected" class="hidden mt-6 text-center">
+                <div class="bg-green-50 p-4 rounded-xl border-2 border-green-200">
+                    <p class="text-green-700 font-bold">✅ تم اختيار الموقف! الآن مثليه مع زميلتك</p>
+                    <button onclick="completeActivity(8)" class="btn-pink mt-4">
+                        ✅ اكتمل التمثيل
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- النشاط التاسع: الكلمات المتقاطعة -->
+        <div class="activity-card p-8 mb-8" id="activity9">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="activity-number">9</div>
+                <h2 class="text-2xl font-bold text-pink-700">🧩 الكلمات المتقاطعة</h2>
+                <div class="completion-badge hidden" id="badge9">مكتمل ✓</div>
+            </div>
+            
+            <p class="text-lg text-gray-700 mb-6">حلي الكلمات المتقاطعة باستخدام كلمات التحية:</p>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-lg font-bold text-pink-600 mb-4">الأسئلة:</h3>
+                    <div class="space-y-3">
+                        <div class="bg-pink-50 p-3 rounded-lg border border-pink-200">
+                            <p class="font-bold">1. تحية عامة (5 أحرف)</p>
+                            <p class="text-sm text-gray-600">مرحباً</p>
+                        </div>
+                        <div class="bg-pink-50 p-3 rounded-lg border border-pink-200">
+                            <p class="font-bold">2. تحية الصباح (4 أحرف)</p>
+                            <p class="text-sm text-gray-600">من كلمة Good Morning</p>
+                        </div>
+                        <div class="bg-pink-50 p-3 rounded-lg border border-pink-200">
+                            <p class="font-bold">3. كلمة للسؤال عن الاسم (4 أحرف)</p>
+                            <p class="text-sm text-gray-600">من What's your ____?</p>
+                        </div>
+                        <div class="bg-pink-50 p-3 rounded-lg border border-pink-200">
+                            <p class="font-bold">4. كلمة للتعارف (4 أحرف)</p>
+                            <p class="text-sm text-gray-600">من Nice to ____ you</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold text-pink-600 mb-4">الحلول:</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block font-bold text-pink-700 mb-1">1. تحية عامة:</label>
+                            <input type="text" class="input-pink w-32 english-text uppercase" id="crossword1" maxlength="5">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-pink-700 mb-1">2. تحية الصباح:</label>
+                            <input type="text" class="input-pink w-32 english-text uppercase" id="crossword2" maxlength="4">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-pink-700 mb-1">3. السؤال عن الاسم:</label>
+                            <input type="text" class="input-pink w-32 english-text uppercase" id="crossword3" maxlength="4">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-pink-700 mb-1">4. كلمة التعارف:</label>
+                            <input type="text" class="input-pink w-32 english-text uppercase" id="crossword4" maxlength="4">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-6">
+                <button onclick="checkCrossword()" class="btn-pink text-lg px-8 py-3">
+                    🔍 تحقق من الحلول
+                </button>
+            </div>
+        </div>
+        
+        <!-- النشاط العاشر: التقييم النهائي -->
+        <div class="activity-card p-8 mb-8" id="activity10">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="activity-number">10</div>
+                <h2 class="text-2xl font-bold text-pink-700">🏆 التقييم النهائي</h2>
+                <div class="completion-badge hidden" id="badge10">مكتمل ✓</div>
+            </div>
+            
+            <p class="text-lg text-gray-700 mb-6">اختبار شامل لما تعلمتيه في هذا الدرس:</p>
+            
+            <div class="space-y-6">
+                <div class="bg-white/70 p-6 rounded-xl border-2 border-pink-200">
+                    <p class="text-lg font-bold text-gray-700 mb-4">1. اكتبي حواراً كاملاً للتعارف (4 جمل على الأقل):</p>
+                    <textarea class="input-pink w-full h-32 english-text" id="final-dialogue" 
+                              placeholder="اكتبي حواراً للتعارف هنا..."></textarea>
+                </div>
+                
+                <div class="bg-white/70 p-6 rounded-xl border-2 border-pink-200">
+                    <p class="text-lg font-bold text-gray-700 mb-4">2. اختاري الترجمة الصحيحة لـ "How are you?":</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button class="quiz-option p-3 bg-pink-50 border-2 border-pink-200 rounded-lg hover:bg-pink-100" 
+                                onclick="selectFinalOption(this, 'final1', false)">
+                            ما اسمك؟
+                        </button>
+                        <button class="quiz-option p-3 bg-pink-50 border-2 border-pink-200 rounded-lg hover:bg-pink-100" 
+                                onclick="selectFinalOption(this, 'final1', true)">
+                            كيف حالك؟
+                        </button>
+                        <button class="quiz-option p-3 bg-pink-50 border-2 border-pink-200 rounded-lg hover:bg-pink-100" 
+                                onclick="selectFinalOption(this, 'final1', false)">
+                            سعيد بلقائك
+                        </button>
+                        <button class="quiz-option p-3 bg-pink-50 border-2 border-pink-200 rounded-lg hover:bg-pink-100" 
+                                onclick="selectFinalOption(this, 'final1', false)">
+                            صباح الخير
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-white/70 p-6 rounded-xl border-2 border-pink-200">
+                    <p class="text-lg font-bold text-gray-700 mb-4">3. رتبي هذه التحيات حسب الوقت (صباح، ظهر، مساء):</p>
+                    <div class="space-y-2">
+                        <input type="text" class="input-pink w-full english-text" id="time1" placeholder="التحية الصباحية">
+                        <input type="text" class="input-pink w-full english-text" id="time2" placeholder="التحية العامة (أي وقت)">
+                        <input type="text" class="input-pink w-full english-text" id="time3" placeholder="تحية المساء">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-6">
+                <button onclick="checkFinalAssessment()" class="btn-pink text-lg px-8 py-3 glow-effect">
+                    🏆 إنهاء التقييم النهائي
+                </button>
+            </div>
+        </div>
+        
+        <!-- نتائج الدرس -->
+        <div class="activity-card p-8 mb-8 hidden" id="lesson-results">
+            <div class="text-center">
+                <div class="text-6xl mb-4">🎉</div>
+                <h2 class="text-3xl font-bold text-pink-700 mb-4">تهانينا! أكملت الدرس بنجاح!</h2>
+                
+                <div class="bg-pink-50 p-6 rounded-xl border-2 border-pink-200 mb-6">
+                    <div class="grid md:grid-cols-3 gap-6 text-center">
+                        <div>
+                            <div class="text-3xl font-bold text-pink-600" id="total-score">0</div>
+                            <p class="text-gray-700">النتيجة الإجمالية</p>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-pink-600" id="completed-activities">0</div>
+                            <p class="text-gray-700">الأنشطة المكتملة</p>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-pink-600" id="performance-level">ممتاز</div>
+                            <p class="text-gray-700">مستوى الأداء</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-r from-pink-100 to-pink-50 p-6 rounded-xl border-2 border-pink-200">
+                    <h3 class="text-xl font-bold text-pink-700 mb-4">🌟 ما تعلمتيه اليوم:</h3>
+                    <div class="grid md:grid-cols-2 gap-4 text-right">
+                        <div class="space-y-2">
+                            <p class="text-gray-700">✅ التحيات الأساسية</p>
+                            <p class="text-gray-700">✅ السؤال عن الاسم</p>
+                            <p class="text-gray-700">✅ الرد على التحيات</p>
+                            <p class="text-gray-700">✅ التعبير عن السعادة بالتعارف</p>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="text-gray-700">✅ تكوين حوارات بسيطة</p>
+                            <p class="text-gray-700">✅ الاستماع والنطق</p>
+                            <p class="text-gray-700">✅ الكتابة والتعبير</p>
+                            <p class="text-gray-700">✅ التفاعل والتمثيل</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button onclick="restartLesson()" class="btn-pink text-lg px-8 py-3 mt-6">
+                    🔄 إعادة الدرس
+                </button>
+            </div>
+        </div>
+    </main>
+    
+    <script>
+        // متغيرات عامة
+        let completedActivities = 0;
+        let totalScore = 0;
+        let quizAnswers = {};
+        let finalAnswers = {};
+        let memoryCards = [];
+        let flippedCards = [];
+        let attempts = 0;
+        let pairsFound = 0;
+        
+        // بيانات لعبة الذاكرة
+        const memoryPairs = [
+            { id: 1, text: 'Hello', match: 'مرحباً' },
+            { id: 2, text: 'Good morning', match: 'صباح الخير' },
+            { id: 3, text: 'How are you?', match: 'كيف حالك؟' },
+            { id: 4, text: 'Nice to meet you', match: 'سعيد بلقائك' },
+            { id: 5, text: 'What\'s your name?', match: 'ما اسمك؟' },
+            { id: 6, text: 'Goodbye', match: 'وداعاً' }
+        ];
+        
+        // تشغيل الصوت (محاكاة)
+        function playSound(type) {
+            const button = event.target;
+            button.innerHTML = '🔊 يتم التشغيل...';
+            button.disabled = true;
+            
+            // محاكاة تشغيل الصوت
+            setTimeout(() => {
+                button.innerHTML = '🔊 استمع';
+                button.disabled = false;
+                
+                // إضافة تأثير بصري
+                button.classList.add('glow-effect');
+                setTimeout(() => {
+                    button.classList.remove('glow-effect');
+                }, 1000);
+            }, 2000);
+        }
+        
+        // إكمال النشاط
+        function completeActivity(activityNum) {
+            const badge = document.getElementById(`badge${activityNum}`);
+            if (!badge.classList.contains('completion-badge')) {
+                return; // النشاط مكتمل مسبقاً
+            }
+            
+            if (badge.classList.contains('hidden')) {
+                badge.classList.remove('hidden');
+                completedActivities++;
+                totalScore += 10;
+                updateProgress();
+                
+                // تأثير بصري
+                const activity = document.getElementById(`activity${activityNum}`);
+                activity.classList.add('success-animation');
+                setTimeout(() => {
+                    activity.classList.remove('success-animation');
+                }, 600);
+                
+                // التحقق من إكمال جميع الأنشطة
+                if (completedActivities === 10) {
+                    showFinalResults();
+                }
+            }
+        }
+        
+        // تحديث شريط التقدم
+        function updateProgress() {
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            const percentage = (completedActivities / 10) * 100;
+            
+            progressBar.style.width = percentage + '%';
+            progressText.textContent = `${completedActivities} / 10 أنشطة مكتملة`;
+        }
+        
+        // تحقق من المطابقة
+        function checkMatching() {
+            const dropZones = document.querySelectorAll('#activity2 .drop-zone');
+            let correct = 0;
+            
+            dropZones.forEach(zone => {
+                const droppedItem = zone.querySelector('.draggable-item');
+                if (droppedItem && droppedItem.dataset.greeting === zone.dataset.answer) {
+                    zone.classList.add('success-animation');
+                    zone.style.backgroundColor = '#dcfce7';
+                    zone.style.borderColor = '#16a34a';
+                    correct++;
+                } else {
+                    zone.classList.add('error-animation');
+                    zone.style.backgroundColor = '#fef2f2';
+                    zone.style.borderColor = '#dc2626';
+                }
+            });
+            
+            if (correct === 4) {
+                totalScore += 20;
+                completeActivity(2);
+                setTimeout(() => {
+                    alert('🎉 ممتاز! جميع الإجابات صحيحة!');
+                }, 600);
+            } else {
+                alert(`✅ ${correct} من 4 إجابات صحيحة. حاولي مرة أخرى!`);
+            }
+        }
+        
+        // تحقق من ملء الفراغات
+        function checkFillBlanks() {
+            const answers = ['Hello', 'your', 'name', 'Nice', 'meet', 'are', 'fine'];
+            let correct = 0;
+            
+            answers.forEach((answer, index) => {
+                const input = document.getElementById(`blank${index + 1}`);
+                if (input.value.toLowerCase().trim() === answer.toLowerCase()) {
+                    input.classList.add('success-animation');
+                    input.style.backgroundColor = '#dcfce7';
+                    input.style.borderColor = '#16a34a';
+                    correct++;
+                } else {
+                    input.classList.add('error-animation');
+                    input.style.backgroundColor = '#fef2f2';
+                    input.style.borderColor = '#dc2626';
+                }
+            });
+            
+            if (correct === 7) {
+                totalScore += 20;
+                completeActivity(3);
+                setTimeout(() => {
+                    alert('🎉 رائع! جميع الإجابات صحيحة!');
+                }, 600);
+            } else {
+                alert(`✅ ${correct} من 7 إجابات صحيحة. حاولي مرة أخرى!`);
+            }
+        }
+        
+        // اختيار إجابة الاختيار من متعدد
+        function selectOption(button, question, isCorrect) {
+            // إزالة التحديد من الأزرار الأخرى في نفس السؤال
+            const siblings = button.parentElement.querySelectorAll('.quiz-option');
+            siblings.forEach(sib => {
+                sib.classList.remove('bg-pink-200', 'border-pink-500');
+                sib.classList.add('bg-pink-50', 'border-pink-200');
+            });
+            
+            // تحديد الزر المختار
+            button.classList.remove('bg-pink-50', 'border-pink-200');
+            button.classList.add('bg-pink-200', 'border-pink-500');
+            
+            // حفظ الإجابة
+            quizAnswers[question] = isCorrect;
+        }
+        
+        // تحقق من الاختيار من متعدد
+        function checkQuiz() {
+            let correct = 0;
+            const totalQuestions = 3;
+            
+            for (let i = 1; i <= totalQuestions; i++) {
+                if (quizAnswers[`q${i}`] === true) {
+                    correct++;
+                }
+            }
+            
+            // تلوين الإجابات
+            document.querySelectorAll('#activity4 .quiz-option').forEach(button => {
+                const question = button.onclick.toString().match(/q\d/)[0];
+                const isCorrect = button.onclick.toString().includes('true');
+                
+                if (button.classList.contains('bg-pink-200')) { // الإجابة المختارة
+                    if (isCorrect) {
+                        button.style.backgroundColor = '#dcfce7';
+                        button.style.borderColor = '#16a34a';
+                        button.classList.add('success-animation');
+                    } else {
+                        button.style.backgroundColor = '#fef2f2';
+                        button.style.borderColor = '#dc2626';
+                        button.classList.add('error-animation');
+                    }
+                }
+            });
+            
+            if (correct === totalQuestions) {
+                totalScore += 20;
+                completeActivity(4);
+                setTimeout(() => {
+                    alert('🎉 ممتاز! جميع الإجابات صحيحة!');
+                }, 600);
+            } else {
+                alert(`✅ ${correct} من ${totalQuestions} إجابات صحيحة. حاولي مرة أخرى!`);
+            }
+        }
+        
+        // تحقق من ترتيب الحوار
+        function checkOrder() {
+            const dropZones = document.querySelectorAll('#activity5 .drop-zone');
+            let correct = 0;
+            
+            dropZones.forEach(zone => {
+                const droppedItem = zone.querySelector('.draggable-item');
+                if (droppedItem && droppedItem.dataset.order === zone.dataset.position) {
+                    zone.classList.add('success-animation');
+                    zone.style.backgroundColor = '#dcfce7';
+                    zone.style.borderColor = '#16a34a';
+                    correct++;
+                } else {
+                    zone.classList.add('error-animation');
+                    zone.style.backgroundColor = '#fef2f2';
+                    zone.style.borderColor = '#dc2626';
+                }
+            });
+            
+            if (correct === 4) {
+                totalScore += 15;
+                completeActivity(5);
+                setTimeout(() => {
+                    alert('🎉 رائع! الترتيب صحيح تماماً!');
+                }, 600);
+            } else {
+                alert(`✅ ${correct} من 4 جمل في المكان الصحيح. حاولي مرة أخرى!`);
+            }
+        }
+        
+        // تحقق من الكتابة
+        function checkWriting() {
+            const inputs = ['greeting-input', 'name-question', 'name-response', 'nice-meet'];
+            let filled = 0;
+            
+            inputs.forEach(inputId => {
+                const input = document.getElementById(inputId);
+                if (input.value.trim().length > 0) {
+                    input.classList.add('success-animation');
+                    input.style.backgroundColor = '#dcfce7';
+                    input.style.borderColor = '#16a34a';
+                    filled++;
+                }
+            });
+            
+            if (filled === 4) {
+                totalScore += 15;
+                completeActivity(6);
+                alert('🎉 ممتاز! أكملت كتابة الحوار!');
+            } else {
+                alert('⚠️ يرجى ملء جميع الحقول لإكمال النشاط');
+            }
+        }
+        
+        // اختيار سيناريو التمثيل
+        function selectScenario(scenarioNum) {
+            document.getElementById('scenario-selected').classList.remove('hidden');
+            totalScore += 10;
+        }
+        
+        // إنشاء لعبة الذاكرة
+        function initMemoryGame() {
+            const gameContainer = document.getElementById('memory-game');
+            const cards = [];
+            
+            // إنشاء البطاقات
+            memoryPairs.forEach(pair => {
+                cards.push({ id: pair.id, text: pair.text, type: 'english' });
+                cards.push({ id: pair.id, text: pair.match, type: 'arabic' });
+            });
+            
+            // خلط البطاقات
+            cards.sort(() => Math.random() - 0.5);
+            
+            // إنشاء HTML للبطاقات
+            gameContainer.innerHTML = '';
+            cards.forEach((card, index) => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'memory-card bg-pink-200 border-2 border-pink-300 rounded-lg p-4 cursor-pointer text-center font-bold transition-all hover:bg-pink-300';
+                cardElement.dataset.id = card.id;
+                cardElement.dataset.index = index;
+                cardElement.innerHTML = `
+                    <div class="card-front">🌸</div>
+                    <div class="card-back hidden ${card.type === 'english' ? 'english-text' : ''}">${card.text}</div>
+                `;
+                cardElement.onclick = () => flipCard(cardElement);
+                gameContainer.appendChild(cardElement);
+            });
+            
+            memoryCards = cards;
+        }
+        
+        // قلب البطاقة
+        function flipCard(cardElement) {
+            if (flippedCards.length >= 2 || cardElement.classList.contains('flipped')) {
+                return;
+            }
+            
+            cardElement.classList.add('flipped');
+            cardElement.querySelector('.card-front').classList.add('hidden');
+            cardElement.querySelector('.card-back').classList.remove('hidden');
+            cardElement.style.backgroundColor = '#fce7f3';
+            
+            flippedCards.push(cardElement);
+            
+            if (flippedCards.length === 2) {
+                attempts++;
+                document.getElementById('attempts').textContent = attempts;
+                
+                setTimeout(() => {
+                    checkMemoryMatch();
+                }, 1000);
+            }
+        }
+        
+        // تحقق من تطابق البطاقات
+        function checkMemoryMatch() {
+            const [card1, card2] = flippedCards;
+            const id1 = card1.dataset.id;
+            const id2 = card2.dataset.id;
+            
+            if (id1 === id2) {
+                // تطابق صحيح
+                card1.style.backgroundColor = '#dcfce7';
+                card2.style.backgroundColor = '#dcfce7';
+                card1.style.borderColor = '#16a34a';
+                card2.style.borderColor = '#16a34a';
+                
+                pairsFound++;
+                document.getElementById('pairs-found').textContent = pairsFound;
+                
+                if (pairsFound === 6) {
+                    totalScore += 20;
+                    completeActivity(7);
+                    setTimeout(() => {
+                        alert('🎉 رائع! أكملت لعبة الذاكرة بنجاح!');
+                    }, 500);
+                }
+            } else {
+                // عدم تطابق
+                card1.classList.remove('flipped');
+                card2.classList.remove('flipped');
+                card1.querySelector('.card-front').classList.remove('hidden');
+                card1.querySelector('.card-back').classList.add('hidden');
+                card2.querySelector('.card-front').classList.remove('hidden');
+                card2.querySelector('.card-back').classList.add('hidden');
+                card1.style.backgroundColor = '#fbcfe8';
+                card2.style.backgroundColor = '#fbcfe8';
+            }
+            
+            flippedCards = [];
+        }
+        
+        // تحقق من الكلمات المتقاطعة
+        function checkCrossword() {
+            const answers = ['HELLO', 'GOOD', 'NAME', 'MEET'];
+            let correct = 0;
+            
+            answers.forEach((answer, index) => {
+                const input = document.getElementById(`crossword${index + 1}`);
+                if (input.value.toUpperCase().trim() === answer) {
+                    input.classList.add('success-animation');
+                    input.style.backgroundColor = '#dcfce7';
+                    input.style.borderColor = '#16a34a';
+                    correct++;
+                } else {
+                    input.classList.add('error-animation');
+                    input.style.backgroundColor = '#fef2f2';
+                    input.style.borderColor = '#dc2626';
+                }
+            });
+            
+            if (correct === 4) {
+                totalScore += 15;
+                completeActivity(9);
+                setTimeout(() => {
+                    alert('🎉 ممتاز! حللت جميع الكلمات المتقاطعة!');
+                }, 600);
+            } else {
+                alert(`✅ ${correct} من 4 كلمات صحيحة. حاولي مرة أخرى!`);
+            }
+        }
+        
+        // اختيار إجابة التقييم النهائي
+        function selectFinalOption(button, question, isCorrect) {
+            const siblings = button.parentElement.querySelectorAll('.quiz-option');
+            siblings.forEach(sib => {
+                sib.classList.remove('bg-pink-200', 'border-pink-500');
+                sib.classList.add('bg-pink-50', 'border-pink-200');
+            });
+            
+            button.classList.remove('bg-pink-50', 'border-pink-200');
+            button.classList.add('bg-pink-200', 'border-pink-500');
+            
+            finalAnswers[question] = isCorrect;
+        }
+        
+        // تحقق من التقييم النهائي
+        function checkFinalAssessment() {
+            let score = 0;
+            
+            // تحقق من الحوار
+            const dialogue = document.getElementById('final-dialogue').value.trim();
+            if (dialogue.length > 20) {
+                score += 10;
+                document.getElementById('final-dialogue').style.backgroundColor = '#dcfce7';
+            }
+            
+            // تحقق من السؤال الثاني
+            if (finalAnswers['final1'] === true) {
+                score += 10;
+            }
+            
+            // تحقق من ترتيب التحيات
+            const time1 = document.getElementById('time1').value.toLowerCase().trim();
+            const time2 = document.getElementById('time2').value.toLowerCase().trim();
+            const time3 = document.getElementById('time3').value.toLowerCase().trim();
+            
+            if (time1.includes('morning') || time1.includes('good morning')) score += 5;
+            if (time2.includes('hello') || time2.includes('hi')) score += 5;
+            if (time3.includes('evening') || time3.includes('good evening')) score += 5;
+            
+            totalScore += score;
+            completeActivity(10);
+            
+            setTimeout(() => {
+                alert(`🎉 أكملت التقييم النهائي! حصلت على ${score} من 30 نقطة!`);
+            }, 600);
+        }
+        
+        // عرض النتائج النهائية
+        function showFinalResults() {
+            const resultsDiv = document.getElementById('lesson-results');
+            resultsDiv.classList.remove('hidden');
+            
+            document.getElementById('total-score').textContent = totalScore + '%';
+            document.getElementById('completed-activities').textContent = completedActivities + '/10';
+            
+            let performanceLevel = '';
+            if (totalScore >= 90) {
+                performanceLevel = 'ممتاز';
+                document.getElementById('performance-level').className = 'text-3xl font-bold score-excellent';
+            } else if (totalScore >= 75) {
+                performanceLevel = 'جيد جداً';
+                document.getElementById('performance-level').className = 'text-3xl font-bold score-good';
+            } else if (totalScore >= 60) {
+                performanceLevel = 'جيد';
+                document.getElementById('performance-level').className = 'text-3xl font-bold score-fair';
+            } else {
+                performanceLevel = 'يحتاج تحسين';
+                document.getElementById('performance-level').className = 'text-3xl font-bold score-needs-work';
+            }
+            
+            document.getElementById('performance-level').textContent = performanceLevel;
+            
+            // التمرير إلى النتائج
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // إعادة تشغيل الدرس
+        function restartLesson() {
+            location.reload();
+        }
+        
+        // إعداد السحب والإفلات
+        document.addEventListener('DOMContentLoaded', function() {
+            // إنشاء لعبة الذاكرة
+            initMemoryGame();
+            
+            // إعداد السحب والإفلات
+            let draggedElement = null;
+            
+            document.addEventListener('dragstart', function(e) {
+                if (e.target.classList.contains('draggable-item')) {
+                    draggedElement = e.target;
+                    e.target.style.opacity = '0.5';
+                }
+            });
+            
+            document.addEventListener('dragend', function(e) {
+                if (e.target.classList.contains('draggable-item')) {
+                    e.target.style.opacity = '1';
+                }
+            });
+            
+            document.addEventListener('dragover', function(e) {
+                if (e.target.classList.contains('drop-zone')) {
+                    e.preventDefault();
+                    e.target.classList.add('drag-over');
+                }
+            });
+            
+            document.addEventListener('dragleave', function(e) {
+                if (e.target.classList.contains('drop-zone')) {
+                    e.target.classList.remove('drag-over');
+                }
+            });
+            
+            document.addEventListener('drop', function(e) {
+                if (e.target.classList.contains('drop-zone') && draggedElement) {
+                    e.preventDefault();
+                    e.target.classList.remove('drag-over');
+                    
+                    // إزالة العنصر المسحوب من مكانه الأصلي إذا كان موجوداً في منطقة إسقاط أخرى
+                    const existingItem = e.target.querySelector('.draggable-item');
+                    if (existingItem) {
+                        existingItem.remove();
+                    }
+                    
+                    // إضافة العنصر المسحوب إلى منطقة الإسقاط
+                    const clonedElement = draggedElement.cloneNode(true);
+                    clonedElement.style.opacity = '1';
+                    clonedElement.draggable = false;
+                    e.target.appendChild(clonedElement);
+                    
+                    draggedElement = null;
+                }
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96ae653a271b7895',t:'MTc1NDQ4MTg1Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+index.htmlindex.html
